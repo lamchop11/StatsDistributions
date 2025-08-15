@@ -1,0 +1,25 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import math
+import pandas as pd
+
+class ConstantPDF:
+  def __init__(self, low, high):
+    self.low = low
+    self.high = high
+
+  def constant(self):
+    return 1 / (self.high - (self.low))
+
+  def lessThan(self, low):
+    c = self.constant()
+    return c * (low - self.low)
+
+  def greaterThan(self, high):
+    c = self.constant()
+    return c * (self.high - high)
+
+  def between(self, lowLimit, highLimit):
+    c = self.constant()
+    return c * (highLimit - lowLimit)
+
